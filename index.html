@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charles Derek Cablaida | Chadie's Diary</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #f0f2ed;
+            --header-bg: #dfe6da;
+            --primary-green: #4a634a;
+            --accent-green: #2d4d2d;
+            --text-main: #3e4c3e;
+            --border-color: #ccd5c5;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+        }
+
+        /* --- DECORATIONS --- */
+        .design-element { position: fixed; z-index: -1; opacity: 0.3; pointer-events: none; }
+        .el-1 { width: 300px; height: 300px; background: var(--header-bg); border-radius: 50%; top: -100px; left: -100px; }
+        .el-2 { width: 250px; height: 250px; border: 2px solid var(--border-color); border-radius: 50%; bottom: -50px; right: -50px; }
+
+        header {
+            background-color: var(--header-bg); 
+            padding: 15px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border-color);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .header-logo { font-family: 'Dancing Script', cursive; font-size: 2.2em; color: var(--primary-green); font-weight: 700; text-decoration: none; }
+
+        nav a { margin-left: 20px; text-decoration: none; color: var(--text-main); font-weight: 600; cursor: pointer; transition: 0.3s; text-transform: uppercase; font-size: 0.85em; letter-spacing: 1px; }
+        nav a:hover, nav a.active { color: var(--accent-green); border-bottom: 2px solid var(--accent-green); }
+
+        section, .container {
+            display: none; 
+            padding: 140px 8% 80px;
+            min-height: 85vh;
+            animation: fadeIn 0.6s ease-out;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .active-section { display: flex !important; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- HOME SECTION (PLAIN & CLEAN) --- */
+        .home-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+        .hero-text { flex: 1; min-width: 320px; text-align: left; }
+        .hero-text h1 { font-family: 'Dancing Script'; font-size: 4.5em; color: var(--primary-green); margin: 0; }
+        
+        .hero-quote { 
+            font-style: italic; 
+            font-size: 1.1em; 
+            color: var(--primary-green); 
+            margin: 15px 0; 
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        .hero-image { flex: 0.8; display: flex; justify-content: center; }
+        .hero-image img { 
+            width: 100%; 
+            max-width: 380px; 
+            background: transparent; 
+            border: none; 
+            box-shadow: none; 
+            object-fit: contain;
+            /* Inalis na ang animation effect */
+        }
+
+        .btn { padding: 12px 30px; text-decoration: none; display: inline-block; border-radius: 5px; font-weight: bold; margin-top: 20px; cursor: pointer; transition: 0.3s; }
+        .btn-green { background: var(--primary-green); color: white; border: none; margin-right: 10px; }
+        .btn-outline { border: 2px solid var(--primary-green); color: var(--primary-green); }
+
+        .content-card { background: rgba(255, 255, 255, 0.7); padding: 40px; border-radius: 20px; border-bottom: 5px solid var(--border-color); width: 100%; max-width: 950px; margin-top: 20px; text-align: left; }
+        
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-top: 15px; }
+        .about-item h4 { color: var(--primary-green); margin-bottom: 5px; text-transform: uppercase; font-size: 0.85em; letter-spacing: 1px; }
+
+        .diary-item { border-left: 4px solid var(--primary-green); padding: 15px 25px; margin-bottom: 25px; background: rgba(255,255,255,0.4); border-radius: 0 10px 10px 0; }
+        .gallery-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; width: 100%; margin-top: 30px; }
+        .gallery-card { background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.05); border-bottom: 4px solid var(--border-color); }
+        .img-box { width: 100%; height: 200px; background: #e5e9e2; }
+        .img-box img { width: 100%; height: 100%; object-fit: cover; }
+        .story-box { padding: 15px; }
+
+        footer { text-align: center; padding: 40px; background: var(--header-bg); margin-top: 50px; }
+    </style>
+</head>
+<body>
+
+    <div class="design-element el-1"></div><div class="design-element el-2"></div>
+
+    <header>
+        <div class="header-logo">Chadie's Diary</div>
+        <nav>
+            <a onclick="showSection('home')" id="link-home" class="active">Home</a>
+            <a onclick="showSection('about')" id="link-about">About</a>
+            <a onclick="showSection('diary')" id="link-diary">Diary</a>
+            <a onclick="showSection('gallery')" id="link-gallery">Gallery</a>
+            <a onclick="showSection('contact')" id="link-contact">Contact</a>
+        </nav>
+    </header>
+
+    <div id="home" class="container active-section">
+        <div class="home-layout">
+            <div class="hero-text">
+                <p style="letter-spacing: 3px; font-weight: 600; color: var(--primary-green);">BSIT STUDENT</p>
+                <h1>Charles Derek Cablaida</h1>
+                <p class="hero-quote">"The only way to do great work is to love what you do, and to keep building until your vision becomes reality."</p>
+                <a onclick="showSection('about')" class="btn btn-green">View Profile</a>
+                <a onclick="showSection('gallery')" class="btn btn-outline">My Projects</a>
+            </div>
+            <div class="hero-image">
+                <img src="me.jpg" alt="Charles Derek Cablaida">
+            </div>
+        </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 style="color: var(--accent-green);">About</h2>
+        <div class="content-card">
+            <p style="font-size: 1.1em; color: var(--primary-green); font-weight: 600;">Core Identity</p>
+            <div class="about-grid">
+                <div class="about-item"><h4>Full Name</h4><p>Charles Derek Cablaida</p></div>
+                <div class="about-item"><h4>Education</h4><p>Information Technology Student at Colegio de Sta. Teresa de Avila.</p></div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 25px 0;">
+            <p style="font-size: 1.1em; color: var(--primary-green); font-weight: 600;">Project Accomplishments</p>
+            <div class="about-grid">
+                <div class="about-item"><h4>AlertFi System</h4><p>Successfully developed an IoT-based fire alarm system using Smoke Detectors, SIM800L, and ESP8266.</p></div>
+                <div class="about-item"><h4>Library Logging</h4><p>Built a functional student library logging system using Visual Basic .NET and SQL database.</p></div>
+                <div class="about-item"><h4>Countdown Timer</h4><p>Engineered a 4-digit 7-segment kitchen countdown timer with Arduino Uno logic.</p></div>
+                <div class="about-item"><h4>Branding & Identity</h4><p>Designed the corporate logo and identity for 'Aethelgard Security' focusing on cyber aesthetics.</p></div>
+                <div class="about-item"><h4>Web Development</h4><p>Experience in creating responsive portfolio websites using clean HTML and CSS structures.</p></div>
+                <div class="about-item"><h4>Hardware Integration</h4><p>Knowledgeable in circuit wiring and soldering for embedded systems and IoT prototypes.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DIARY & GALLERY SECTIONS STAY THE SAME -->
+    <section id="diary">
+        <h2 style="color: var(--accent-green);">IT Learning Diary</h2>
+        <div class="content-card">
+            <div class="diary-item">
+                <span>May 08, 2026</span>
+                <h4>AlertFi Final Testing</h4>
+                <p>Matapos ang ilang linggong pag-code at pag-wire, sa wakas ay naging matagumpay ang final testing ng AlertFi. Sinubukan namin ang SMS trigger gamit ang SIM800L module at mabilis na dumating ang notification sa phone nung ma-detect ng sensor ang usok. Sobrang rewarding makita na gumagana ang hardware at software integration.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>April 20, 2026</span>
+                <h4>PCB Designing</h4>
+                <p>Nag-transition na ako mula sa breadboard patungo sa PCB design. Natutunan ko kung paano mag-layout ng circuits gamit ang software para mas maging compact at matibay ang mga hardware projects ko. Malaking step ito para hindi na magulo ang mga jumper wires at magmukhang professional ang AlertFi project.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>March 15, 2026</span>
+                <h4>7-Segment Multiplexing</h4>
+                <p>Isa ito sa pinaka-challenging na hardware task na ginawa ko. Ang pag-wire ng 4-digit 7-segment display ay nangangailangan ng matinding focus sa logic at multiplexing techniques. Nakakapagod ang debugging, pero napaka-satisfying nung nakita ko nang nagka-count down nang tama ang timer para sa aming kitchen project.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Feb 10, 2026</span>
+                <h4>Database Management</h4>
+                <p>Nag-focus ako sa pag-optimize ng SQL queries para sa aming library system project. Dito ko naintindihan ang importansya ng normalization at tamang relationships sa pagitan ng tables. Mas bumilis ang retrieval ng data at naging mas organized ang system flow.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Jan 25, 2026</span>
+                <h4>ESP8266 Connection</h4>
+                <p>First time kong naikonekta ang aking sensors sa internet via Wi-Fi module. Ang pag-setup ng ESP8266 ay medyo tricky sa simula dahil sa baud rates at AT commands, pero nung nakapag-send na ng data sa dashboard, doon ko na-realize ang lawak ng possibilities ng Internet of Things (IoT).</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Dec 12, 2025</span>
+                <h4>Front-end Styling</h4>
+                <p>Binigyan ko ng pansin ang responsive design ng aking portfolio. Ginamit ko ang CSS Flexbox at Media Queries para masiguradong maganda ang UI hindi lang sa desktop kundi pati sa mobile. Gusto ko ng malinis at modernong look na nagpapakita ng aking identity bilang developer.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Nov 05, 2025</span>
+                <h4>Debugging Codes</h4>
+                <p>Inabot ng madaling araw sa paghahanap ng logic error sa aming Visual Basic project. Nakaka-frustrate yung mga "hidden" bugs na lumalabas lang tuwing runtime, pero sa prosesong ito mas naging matalas ang mata ko sa pagbabasa ng code at pag-analyze ng errors.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Oct 18, 2025</span>
+                <h4>VB.NET Development</h4>
+                <p>Dito ko natutunan ang fundamentals ng Object-Oriented Programming (OOP) sa pamamagitan ng pagbuo ng isang basic CRUD application. Ang pag-handle ng Create, Read, Update, at Delete operations ay naging matibay na pundasyon para sa aking programming skills.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Sept 02, 2025</span>
+                <h4>Arduino Foundations</h4>
+                <p>Ang sikat na "Blink LED" project. Kahit simpleng pag-on at off lang ng ilaw, ito ang naging mitsa ng hilig ko sa electronics at hardware. Dito ko naintindihan kung paano nag-uusap ang code at ang physical components.</p>
+            </div>
+    
+            <div class="diary-item">
+                <span>Aug 15, 2025</span>
+                <h4>Freshman Journey</h4>
+                <p>Unang araw bilang BSIT student. Halo-halong kaba at excitement ang naramdaman ko. Hindi ko pa alam noon ang mga paghihirap na kakaharapin, pero alam kong ito ang simula ng pag-abot sa pangarap kong maging isang skilled IT professional.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 style="color: var(--accent-green);">Gallery</h2>
+        <div class="gallery-container">
+            <div class="gallery-card"><div class="img-box"><img src="three.jpg"></div><div class="story-box"><h4>AlertFi</h4><p>IoT Fire Alarm System Prototype.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="ten.jpg"></div><div class="story-box"><h4>Kitchen Timer</h4><p>Arduino-based countdown system.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="thirteen.jpg"></div><div class="story-box"><h4>Aethelgard Logo</h4><p>Cybersecurity Branding Concept.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="eleven.jpg"></div><div class="story-box"><h4>Library System</h4><p>VB.NET Database Interface.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="seven.jpg"></div><div class="story-box"><h4>Workstation</h4><p>Where the coding happens.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="three.jpg"></div><div class="story-box"><h4>Wiring Work</h4><p>Circuit connections in progress.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="six.jpg"></div><div class="story-box"><h4>Volleyball</h4><p>PE volleyball.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="four.jpg"></div><div class="story-box"><h4>Hardware Tools</h4><p>Our AlertFi Project and tarpaulin.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="eight.jpg"></div><div class="story-box"><h4>IoT Modules</h4><p>ESP8266 and SIM800L tests.</p></div></div>
+            <div class="gallery-card"><div class="img-box"><img src="one.jpg"></div><div class="story-box"><h4>Mission Accomplished</h4><p>Final project presentation day.</p></div></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 style="color: var(--accent-green);">Contact</h2>
+        <div class="content-card" style="text-align: center;">
+            <p><strong>Email:</strong> chadiecablaida@icloud.com</p>
+            <p><strong>Phone:</strong> +63 946 976 1037</p>
+            <p><strong>Address:</strong> San Jose del Monte, Bulacan</p>
+        </div>
+    </section>
+
+    <footer>&copy; 2026 Charles Derek Cablaida</footer>
+
+    <script>
+        function showSection(sectionId) {
+            document.querySelectorAll('section, .container').forEach(sec => sec.classList.remove('active-section'));
+            document.querySelectorAll('nav a').forEach(link => link.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active-section');
+            document.getElementById('link-' + sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
